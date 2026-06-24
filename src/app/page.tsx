@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Camera, Video, Share2, Scissors, Palette, BarChart3, Play, ArrowRight } from "lucide-react";
+import { Camera, Video, Share2, Scissors, Palette, BarChart3, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import CTASection from "@/components/CTASection";
 import SectionHeading from "@/components/SectionHeading";
@@ -130,17 +131,6 @@ const itemVariants = {
   },
 };
 
-const floatingVariants = {
-  animate: {
-    y: [0, -20, 0],
-    transition: {
-      duration: 6,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  },
-};
-
 export default function Home() {
   const { t } = useLanguage();
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -184,7 +174,7 @@ export default function Home() {
               <span className="text-sm font-semibold text-brand-blue">{t.hero?.badge || "Creative Agency"}</span>
             </motion.div>
 
-            {/* Main heading with play gradient */}
+            {/* Main heading */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -194,21 +184,7 @@ export default function Home() {
               <h1 className="text-5xl md:text-7xl font-bold mb-4 text-navy-900 leading-tight">
                 {t.hero?.title || "Transform Your Vision"}
               </h1>
-              <div className="flex items-center justify-center gap-3 h-16 md:h-20">
-                <motion.div
-                  className="relative w-12 h-12 md:w-16 md:h-16"
-                  animate={floatingVariants.animate}
-                >
-                  <div
-                    className="absolute inset-0 rounded-full opacity-20"
-                    style={{
-                      background: "linear-gradient(135deg, #0078C8, #E4002B)",
-                    }}
-                  />
-                  <div className="absolute inset-1 rounded-full bg-gradient-to-r from-brand-blue to-brand-red flex items-center justify-center">
-                    <Play className="w-6 h-6 md:w-8 md:h-8 text-white fill-white" />
-                  </div>
-                </motion.div>
+              <div className="flex min-h-16 items-center justify-center md:min-h-20">
                 <span className="text-2xl md:text-4xl font-bold text-brand-red">
                   {t.hero?.highlight || "Into Reality"}
                 </span>
@@ -231,21 +207,29 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
             >
-                <motion.button
-                className="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-red text-white font-semibold rounded-lg flex items-center gap-2 group"
+              <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                {t.hero?.ctaStart || "Start Your Project"}
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </motion.button>
-              <motion.button
-                className="px-8 py-4 border-2 border-navy-900 text-navy-900 font-semibold rounded-lg hover:bg-navy-900 hover:text-white transition-colors"
+                <Link
+                  href="/contact"
+                  className="group flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-blue to-brand-red px-8 py-4 font-semibold text-white"
+                >
+                  {t.hero?.ctaStart || "Start Your Project"}
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </motion.div>
+              <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                {t.hero?.ctaPortfolio || "View Our Work"}
-              </motion.button>
+                <Link
+                  href="#portfolio"
+                  className="inline-flex rounded-lg border-2 border-brand-blue px-8 py-4 font-semibold text-brand-blue transition-colors hover:bg-brand-blue hover:text-white"
+                >
+                  {t.hero?.ctaPortfolio || "View Our Work"}
+                </Link>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
@@ -273,15 +257,15 @@ export default function Home() {
                 <motion.div
                   key={index}
                   variants={itemVariants}
-                  className="bg-white p-8 rounded-xl border border-gray-200 hover:border-brand-blue transition-all group hover:shadow-xl"
+                  className="group rounded-xl border border-gray-200 bg-white p-8 transition-all hover:border-brand-blue hover:shadow-xl"
                 >
                   <motion.div
-                    className="w-16 h-16 bg-gradient-to-br from-brand-blue to-brand-red rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+                    className="mb-6 inline-flex rounded-lg bg-gradient-to-br from-brand-blue/10 to-brand-blue/5 p-3 transition-colors duration-300 group-hover:from-brand-blue/20 group-hover:to-brand-blue/10"
                     whileHover={{ rotate: 10 }}
                   >
-                    <IconComponent className="w-8 h-8 text-white" />
+                    <IconComponent className="h-8 w-8 text-brand-blue" />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-navy-900 mb-3">
+                  <h3 className="text-xl font-bold text-navy-900 mb-3 transition-colors duration-300 group-hover:text-brand-blue">
                     {(t.services as any)?.[service.key]?.title || service.key}
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
@@ -332,7 +316,7 @@ export default function Home() {
       </section>
 
       {/* Portfolio Section */}
-      <section className="py-20 md:py-32 bg-white">
+      <section id="portfolio" className="py-20 md:py-32 bg-white scroll-mt-24">
         <div className="container mx-auto px-4 md:px-6">
           <SectionHeading
             title={t.portfolio?.title || "Featured Portfolio"}
@@ -382,15 +366,18 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <motion.button
-              className="px-8 py-4 bg-gradient-to-r from-brand-blue to-brand-red text-white font-semibold rounded-lg inline-flex items-center gap-2"
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {t.portfolio?.viewAll || "View All Projects"}
-
-              <ArrowRight className="w-5 h-5" />
-            </motion.button>
+              <Link
+                href="/portfolio"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-blue to-brand-red px-8 py-4 font-semibold text-white"
+              >
+                {t.portfolio?.viewAll || "View All Projects"}
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </section>

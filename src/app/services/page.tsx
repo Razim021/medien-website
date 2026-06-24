@@ -104,7 +104,7 @@ export default function ServicesPage() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
           <SectionHeading
-            title={t.services?.title || "Our Core Services"}
+            title={(t.services as any)?.gridTitle || "Media Solutions"}
             subtitle={t.services?.subtitle || ""}
             light={true}
           />

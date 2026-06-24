@@ -10,7 +10,7 @@ export const translations = {
       contact: "Contact",
     },
     hero: {
-      title: "We Create Stories That Move",
+      title: "New Era, New Society, New Development",
       subtitle: "Azerbaijan's premier media agency specializing in professional photography, videography, social media management, and creative design.",
       cta: "View Our Work",
       ctaSecondary: "Get in Touch",
@@ -41,6 +41,7 @@ export const translations = {
     services: {
       title: "Our Services",
       subtitle: "What We Do",
+      gridTitle: "Media Solutions",
       description: "From concept to completion, we offer end-to-end media solutions tailored to your brand's unique needs.",
       learnMore: "Learn More",
       processTitle: "Our Process",
@@ -255,7 +256,7 @@ export const translations = {
       contact: "Əlaqə",
     },
     hero: {
-      title: "Hərəkətə Gətirən Hekayələr Yaradırıq",
+      title: "Yeni dövr, yeni cəmiyyət, yeni inkişaf",
       subtitle: "Peşəkar fotoqrafiya, videoqrafiya, sosial media idarəetməsi və kreativ dizayn sahəsində Azərbaycanın aparıcı media agentliyi.",
       cta: "İşlərimizə Baxın",
       ctaSecondary: "Əlaqə Saxlayın",
@@ -286,6 +287,7 @@ export const translations = {
     services: {
       title: "Xidmətlərimiz",
       subtitle: "Nə Edirik",
+      gridTitle: "Media Həlləri",
       description: "Konsepsiyadan tamamlanmaya qədər brendinizin unikal ehtiyaclarına uyğunlaşdırılmış hərtərəfli media həlləri təklif edirik.",
       learnMore: "Daha Ətraflı",
       processTitle: "İş Prosesimiz",
