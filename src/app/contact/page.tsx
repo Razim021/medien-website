@@ -192,24 +192,19 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-navy-900 via-navy-900 to-brand-blue/20">
+    <main className="min-h-screen bg-navy-900">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-brand-blue rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-brand-red rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-2000"></div>
-        </div>
-
+      <section className="relative pt-32 pb-24 md:pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-navy-900">
         <div className="relative z-10 max-w-7xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-white mb-6">
-              {t.contact.heroPrefix} <span className="text-brand-blue">{t.contact.heroHighlight}</span>
+            <h1 className="text-d-lg md:text-d-xl font-heading font-semibold text-paper mb-6">
+              {t.contact.heroPrefix} <span className="text-muted">{t.contact.heroHighlight}</span>
             </h1>
-            <p className="text-xl text-white/80 max-w-2xl mx-auto">
+            <p className="text-xl text-muted max-w-2xl mx-auto">
               {t.contact.description}
             </p>
           </motion.div>
@@ -217,7 +212,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-navy-800">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <motion.div
@@ -228,10 +223,10 @@ export default function ContactPage() {
             className="space-y-6"
           >
             <div>
-              <h2 className="text-3xl font-bold text-white mb-2">
+              <h2 className="text-d-md md:text-d-lg font-heading font-semibold text-paper mb-2">
                 {t.contact.formHeading}
               </h2>
-              <p className="text-white/60">
+              <p className="text-muted">
                 {t.contact.formSubheading}
               </p>
             </div>
@@ -240,14 +235,14 @@ export default function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-brand-green/20 border border-brand-green/50 rounded-lg p-4 flex items-center gap-3"
+                className="bg-emerald-400/10 border border-emerald-400/40 rounded-lg p-4 flex items-center gap-3"
               >
-                <CheckCircle className="w-5 h-5 text-brand-green flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                 <div>
-                  <p className="text-brand-green font-medium">
+                  <p className="text-emerald-400 font-medium">
                     {t.contact.successTitle}
                   </p>
-                  <p className="text-brand-green/80 text-sm">
+                  <p className="text-emerald-400/80 text-sm">
                     {t.contact.successSubtitle}
                   </p>
                 </div>
@@ -258,7 +253,7 @@ export default function ContactPage() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-brand-red/20 border border-brand-red/50 rounded-lg p-4 text-brand-red font-medium"
+                className="bg-red-400/10 border border-red-400/40 rounded-lg p-4 text-red-400 font-medium"
               >
                 {submitError}
               </motion.div>
@@ -267,7 +262,7 @@ export default function ContactPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Name Field */}
               <motion.div variants={itemVariants}>
-                <label htmlFor="name" className="block text-sm font-medium text-white mb-2">
+                <label htmlFor="name" className="block text-sm font-medium text-paper mb-2">
                   {t.contact.form.name}
                 </label>
                 <input
@@ -277,20 +272,20 @@ export default function ContactPage() {
                   value={formState.name}
                   onChange={handleInputChange}
                   placeholder={t.contact.form.namePlaceholder}
-                  className={`w-full px-4 py-3 bg-white/5 border rounded-lg focus:outline-none transition-all duration-300 text-white placeholder-white/40 ${
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-all duration-300 text-paper placeholder:text-muted ${
                     errors.name
-                      ? "border-brand-red/50 focus:border-brand-red"
-                      : "border-white/10 focus:border-brand-blue"
+                      ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20"
+                      : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 />
                 {errors.name && (
-                  <p className="text-brand-red text-sm mt-1">{errors.name}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.name}</p>
                 )}
               </motion.div>
 
               {/* Email Field */}
               <motion.div variants={itemVariants}>
-                <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-paper mb-2">
                   {t.contact.form.email}
                 </label>
                 <input
@@ -300,24 +295,24 @@ export default function ContactPage() {
                   value={formState.email}
                   onChange={handleInputChange}
                   placeholder={t.contact.form.emailPlaceholder}
-                  className={`w-full px-4 py-3 bg-white/5 border rounded-lg focus:outline-none transition-all duration-300 text-white placeholder-white/40 ${
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-all duration-300 text-paper placeholder:text-muted ${
                     errors.email
-                      ? "border-brand-red/50 focus:border-brand-red"
-                      : "border-white/10 focus:border-brand-blue"
+                      ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20"
+                      : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 />
                 {errors.email && (
-                  <p className="text-brand-red text-sm mt-1">{errors.email}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.email}</p>
                 )}
               </motion.div>
 
               {/* Phone Field */}
               <motion.div variants={itemVariants}>
-                <label htmlFor="phoneNumber" className="block text-sm font-medium text-white mb-2">
+                <label htmlFor="phoneNumber" className="block text-sm font-medium text-paper mb-2">
                   {t.contact.form.phone}
                 </label>
                 <div className="grid grid-cols-[82px_92px_1fr] gap-3">
-                  <div className="px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white font-semibold flex items-center justify-center">
+                  <div className="px-4 py-3 bg-navy-800 border border-paper/15 rounded-lg text-paper font-semibold flex items-center justify-center">
                     +994
                   </div>
                   <select
@@ -326,10 +321,10 @@ export default function ContactPage() {
                     aria-label={t.contact.form.prefix}
                     value={formState.phonePrefix}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:border-brand-blue transition-all duration-300 text-white"
+                    className="w-full px-3 py-3 bg-navy-800 border border-paper/15 rounded-lg focus:outline-none focus:border-paper/40 focus:ring-1 focus:ring-paper/20 transition-all duration-300 text-paper"
                   >
                     {PHONE_PREFIXES.map((prefix) => (
-                      <option key={prefix} value={prefix} className="bg-navy-900 text-white">
+                      <option key={prefix} value={prefix} className="bg-navy-900 text-paper">
                         {prefix}
                       </option>
                     ))}
@@ -341,21 +336,21 @@ export default function ContactPage() {
                     value={formState.phoneNumber}
                     onChange={handleInputChange}
                     placeholder={t.contact.form.phonePlaceholder}
-                    className={`w-full px-4 py-3 bg-white/5 border rounded-lg focus:outline-none transition-all duration-300 text-white placeholder-white/40 ${
+                    className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-all duration-300 text-paper placeholder:text-muted ${
                       errors.phone
-                        ? "border-brand-red/50 focus:border-brand-red"
-                        : "border-white/10 focus:border-brand-blue"
+                        ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20"
+                        : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                     }`}
                   />
                 </div>
                 {errors.phone && (
-                  <p className="text-brand-red text-sm mt-1">{errors.phone}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.phone}</p>
                 )}
               </motion.div>
 
               {/* Service Dropdown */}
               <motion.div variants={itemVariants}>
-                <label htmlFor="service" className="block text-sm font-medium text-white mb-2">
+                <label htmlFor="service" className="block text-sm font-medium text-paper mb-2">
                   {t.contact.form.service}
                 </label>
                 <select
@@ -363,29 +358,29 @@ export default function ContactPage() {
                   name="service"
                   value={formState.service}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-white/5 border rounded-lg focus:outline-none transition-all duration-300 text-white placeholder-white/40 ${
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-all duration-300 text-paper placeholder:text-muted ${
                     errors.service
-                      ? "border-brand-red/50 focus:border-brand-red"
-                      : "border-white/10 focus:border-brand-blue"
+                      ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20"
+                      : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 >
-                  <option value="" className="bg-navy-900 text-white">
+                  <option value="" className="bg-navy-900 text-paper">
                     {t.contact.form.selectService}
                   </option>
                   {t.contact.form.services.map((service) => (
-                    <option key={service} value={service} className="bg-navy-900 text-white">
+                    <option key={service} value={service} className="bg-navy-900 text-paper">
                       {service}
                     </option>
                   ))}
                 </select>
                 {errors.service && (
-                  <p className="text-brand-red text-sm mt-1">{errors.service}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.service}</p>
                 )}
               </motion.div>
 
               {/* Message Field */}
               <motion.div variants={itemVariants}>
-                <label htmlFor="message" className="block text-sm font-medium text-white mb-2">
+                <label htmlFor="message" className="block text-sm font-medium text-paper mb-2">
                   {t.contact.form.message}
                 </label>
                 <textarea
@@ -395,14 +390,14 @@ export default function ContactPage() {
                   onChange={handleInputChange}
                   placeholder={t.contact.form.messagePlaceholder}
                   rows={5}
-                  className={`w-full px-4 py-3 bg-white/5 border rounded-lg focus:outline-none transition-all duration-300 text-white placeholder-white/40 resize-none ${
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-all duration-300 text-paper placeholder:text-muted resize-none ${
                     errors.message
-                      ? "border-brand-red/50 focus:border-brand-red"
-                      : "border-white/10 focus:border-brand-blue"
+                      ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20"
+                      : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 />
                 {errors.message && (
-                  <p className="text-brand-red text-sm mt-1">{errors.message}</p>
+                  <p className="text-red-400 text-sm mt-1">{errors.message}</p>
                 )}
               </motion.div>
 
@@ -411,11 +406,11 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full px-6 py-3 bg-gradient-to-r from-brand-blue to-brand-blue/80 hover:from-brand-blue/90 hover:to-brand-blue text-white font-semibold rounded-lg flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-6 py-3 bg-paper text-navy-900 hover:bg-paper/85 font-semibold rounded-full flex items-center justify-center gap-2 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-navy-900/30 border-t-navy-900 rounded-full animate-spin"></div>
                       <span>{t.contact.form.sending}</span>
                     </>
                   ) : (
@@ -442,17 +437,17 @@ export default function ContactPage() {
               {/* Address Card */}
               <motion.div
                 variants={itemVariants}
-                className="bg-white/5 border border-white/10 rounded-lg p-6 hover:border-brand-blue/50 transition-all duration-300"
+                className="bg-navy-700/60 border border-paper/10 rounded-2xl p-6 hover:border-paper/30 transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="bg-brand-blue/20 p-3 rounded-lg flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-brand-blue" />
+                  <div className="bg-paper/10 p-3 rounded-lg flex-shrink-0">
+                    <MapPin className="w-6 h-6 text-paper" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white mb-1">
+                    <h3 className="text-lg font-semibold text-paper mb-1">
                       {t.contact.info.addressLabel}
                     </h3>
-                    <p className="text-white/70">
+                    <p className="text-muted">
                       {t.contact.info.address}
                     </p>
                   </div>
@@ -462,19 +457,19 @@ export default function ContactPage() {
               {/* Email Card */}
               <motion.div
                 variants={itemVariants}
-                className="bg-white/5 border border-white/10 rounded-lg p-6 hover:border-brand-blue/50 transition-all duration-300"
+                className="bg-navy-700/60 border border-paper/10 rounded-2xl p-6 hover:border-paper/30 transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="bg-brand-blue/20 p-3 rounded-lg flex-shrink-0">
-                    <Mail className="w-6 h-6 text-brand-blue" />
+                  <div className="bg-paper/10 p-3 rounded-lg flex-shrink-0">
+                    <Mail className="w-6 h-6 text-paper" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white mb-1">
+                    <h3 className="text-lg font-semibold text-paper mb-1">
                       {t.contact.info.emailLabel}
                     </h3>
                     <a
                       href="mailto:info@medienagency.com"
-                      className="text-brand-blue hover:text-brand-blue/80 transition-colors"
+                      className="text-muted hover:text-paper transition-colors"
                     >
                       info@medienagency.com
                     </a>
@@ -485,21 +480,21 @@ export default function ContactPage() {
               {/* Phone Card */}
               <motion.div
                 variants={itemVariants}
-                className="bg-white/5 border border-white/10 rounded-lg p-6 hover:border-brand-blue/50 transition-all duration-300"
+                className="bg-navy-700/60 border border-paper/10 rounded-2xl p-6 hover:border-paper/30 transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
-                  <div className="bg-brand-blue/20 p-3 rounded-lg flex-shrink-0">
-                    <MessageCircle className="w-6 h-6 text-brand-blue" />
+                  <div className="bg-paper/10 p-3 rounded-lg flex-shrink-0">
+                    <MessageCircle className="w-6 h-6 text-paper" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white mb-1">
+                    <h3 className="text-lg font-semibold text-paper mb-1">
                       {t.contact.info.whatsappLabel}
                     </h3>
                     <a
                       href="https://wa.me/994501234567"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-brand-blue hover:text-brand-blue/80 transition-colors"
+                      className="text-muted hover:text-paper transition-colors"
                     >
                       {t.contact.info.whatsappLink}
                     </a>
@@ -510,7 +505,7 @@ export default function ContactPage() {
 
             {/* Social Media Links */}
             <motion.div variants={itemVariants}>
-              <h3 className="text-lg font-semibold text-white mb-4">
+              <h3 className="text-lg font-semibold text-paper mb-4">
                 {t.contact.followUs}
               </h3>
               <div className="flex gap-4">
@@ -518,7 +513,7 @@ export default function ContactPage() {
                   href="https://www.instagram.com/medienagency/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/5 border border-white/10 rounded-lg p-3 text-white/60 hover:text-brand-blue hover:border-brand-blue/50 transition-all duration-300"
+                  className="bg-navy-700/60 border border-paper/10 rounded-lg p-3 text-muted hover:text-paper hover:border-paper/30 transition-all duration-300"
                   aria-label="Instagram"
                 >
                   <InstagramIcon />
@@ -527,7 +522,7 @@ export default function ContactPage() {
                   href="https://www.tiktok.com/@medienmediaagency"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/5 border border-white/10 rounded-lg p-3 text-white/60 hover:text-brand-blue hover:border-brand-blue/50 transition-all duration-300"
+                  className="bg-navy-700/60 border border-paper/10 rounded-lg p-3 text-muted hover:text-paper hover:border-paper/30 transition-all duration-300"
                   aria-label="TikTok"
                 >
                   <TikTokIcon />
@@ -536,7 +531,7 @@ export default function ContactPage() {
                   href="https://www.facebook.com/profile.php?id=61587463326956"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/5 border border-white/10 rounded-lg p-3 text-white/60 hover:text-brand-blue hover:border-brand-blue/50 transition-all duration-300"
+                  className="bg-navy-700/60 border border-paper/10 rounded-lg p-3 text-muted hover:text-paper hover:border-paper/30 transition-all duration-300"
                   aria-label="Facebook"
                 >
                   <FacebookIcon />
@@ -547,7 +542,7 @@ export default function ContactPage() {
             {/* Google Maps Placeholder */}
             <motion.div
               variants={itemVariants}
-              className="relative overflow-hidden rounded-lg border border-white/10"
+              className="relative overflow-hidden rounded-lg border border-paper/10"
             >
               <iframe
                 src="https://www.google.com/maps?q=Yusif%20bey%20Ibrahimli%2016%2C%20Baku%2C%20Azerbaijan&output=embed"

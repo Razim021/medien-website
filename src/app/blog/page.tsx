@@ -26,7 +26,7 @@ const blogPosts: BlogPost[] = [
     readTime: 5,
     date: "2026-03-15",
     image: "https://picsum.photos/400/250?random=1",
-    categoryColor: "bg-blue-100 text-blue-700",
+    categoryColor: "bg-paper/10 text-paper",
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ const blogPosts: BlogPost[] = [
     readTime: 7,
     date: "2026-03-12",
     image: "https://picsum.photos/400/250?random=2",
-    categoryColor: "bg-red-100 text-red-700",
+    categoryColor: "bg-paper/10 text-paper",
   },
   {
     id: 3,
@@ -48,7 +48,7 @@ const blogPosts: BlogPost[] = [
     readTime: 4,
     date: "2026-03-10",
     image: "https://picsum.photos/400/250?random=3",
-    categoryColor: "bg-green-100 text-green-700",
+    categoryColor: "bg-paper/10 text-paper",
   },
   {
     id: 4,
@@ -59,7 +59,7 @@ const blogPosts: BlogPost[] = [
     readTime: 6,
     date: "2026-03-08",
     image: "https://picsum.photos/400/250?random=4",
-    categoryColor: "bg-purple-100 text-purple-700",
+    categoryColor: "bg-paper/10 text-paper",
   },
   {
     id: 5,
@@ -70,7 +70,7 @@ const blogPosts: BlogPost[] = [
     readTime: 8,
     date: "2026-03-05",
     image: "https://picsum.photos/400/250?random=5",
-    categoryColor: "bg-blue-100 text-blue-700",
+    categoryColor: "bg-paper/10 text-paper",
   },
   {
     id: 6,
@@ -81,7 +81,7 @@ const blogPosts: BlogPost[] = [
     readTime: 5,
     date: "2026-03-01",
     image: "https://picsum.photos/400/250?random=6",
-    categoryColor: "bg-red-100 text-red-700",
+    categoryColor: "bg-paper/10 text-paper",
   },
 ];
 
@@ -135,15 +135,14 @@ export default function BlogPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-white to-gray-50">
+    <main className="min-h-screen bg-navy-900">
       {/* Hero Section */}
       <motion.section
         variants={heroVariants}
         initial="hidden"
         animate="visible"
-        className="relative py-20 px-4 sm:px-6 lg:px-8 overflow-hidden"
+        className="relative py-24 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden bg-navy-900"
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-50/50 to-transparent pointer-events-none" />
         <div className="relative max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -151,13 +150,13 @@ export default function BlogPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-center mb-12"
           >
-            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-6">
+            <span className="inline-block px-4 py-2 bg-paper/10 text-paper rounded-full text-sm font-semibold mb-6">
               {t.blog?.subtitle || "Blog"}
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy-900 mb-6 leading-tight">
+            <h1 className="text-d-lg md:text-d-xl font-heading font-semibold text-paper mb-6 leading-tight">
               {t.blog?.title || "Insights & Stories"}
             </h1>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted max-w-2xl mx-auto">
               {t.blog?.description || "Discover the latest trends in digital marketing, creative design, and brand strategy from our team of experts."}
             </p>
           </motion.div>
@@ -165,13 +164,8 @@ export default function BlogPage() {
       </motion.section>
 
       {/* Blog Posts Grid */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
+      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-navy-800">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading
-            title={t.blog?.title || "Latest Posts"}
-            subtitle={t.blog?.subtitle || "Stay updated with our latest insights"}
-            light={true}
-          />
 
           <motion.div
             variants={containerVariants}
@@ -184,10 +178,10 @@ export default function BlogPage() {
               <motion.article
                 key={post.id}
                 variants={cardVariants}
-                className="group flex flex-col bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden cursor-pointer"
+                className="group flex flex-col bg-navy-700/60 border border-paper/10 rounded-2xl hover:border-paper/30 transition-all duration-300 overflow-hidden cursor-pointer"
               >
                 {/* Image Container */}
-                <div className="relative h-56 overflow-hidden bg-gray-200">
+                <div className="relative h-56 overflow-hidden bg-navy-800">
                   <motion.img
                     src={post.image}
                     alt={post.title}
@@ -210,24 +204,24 @@ export default function BlogPage() {
                 {/* Content Container */}
                 <div className="flex-1 flex flex-col p-6">
                   {/* Title */}
-                  <h3 className="text-xl font-bold text-navy-900 mb-3 line-clamp-2 group-hover:text-brand-blue transition-colors">
+                  <h3 className="text-xl font-heading font-semibold text-paper mb-3 line-clamp-2 group-hover:text-paper/80 transition-colors">
                     {post.title}
                   </h3>
 
                   {/* Excerpt */}
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-2 flex-grow">
+                  <p className="text-muted text-sm mb-4 line-clamp-2 flex-grow">
                     {post.excerpt}
                   </p>
 
                   {/* Metadata */}
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4 border-t pt-4">
+                  <div className="flex items-center justify-between text-sm text-muted mb-4 border-t border-paper/10 pt-4">
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-1.5">
-                        <Calendar size={16} className="text-gray-400" />
+                        <Calendar size={16} className="text-muted" />
                         <time dateTime={post.date}>{formatDate(post.date)}</time>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Clock size={16} className="text-gray-400" />
+                        <Clock size={16} className="text-muted" />
                         <span>{post.readTime} min</span>
                       </div>
                     </div>
@@ -236,7 +230,7 @@ export default function BlogPage() {
                   {/* Read More Button */}
                   <motion.button
                     whileHover={{ x: 4 }}
-                    className="inline-flex items-center gap-2 text-brand-blue font-semibold hover:text-brand-red transition-colors group/btn"
+                    className="inline-flex items-center gap-2 text-paper font-semibold hover:text-paper/70 transition-colors group/btn"
                   >
                     {t.blog?.readMore || "Read More"}
                     <motion.span
@@ -259,7 +253,7 @@ export default function BlogPage() {
             viewport={{ once: true }}
             className="flex justify-center mt-16"
           >
-            <button className="px-8 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-navy-900 transition-colors duration-300 hover:shadow-lg">
+            <button className="px-8 py-3 bg-paper text-navy-900 font-semibold rounded-full hover:bg-paper/85 transition-colors duration-300">
               {t.blog?.readMore || "Load More Articles"}
             </button>
           </motion.div>
@@ -272,22 +266,22 @@ export default function BlogPage() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-navy-900 to-brand-blue text-white"
+        className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-navy-900"
       >
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+          <h2 className="text-d-md md:text-d-lg font-heading font-semibold text-paper mb-4">
             Subscribe to Our Newsletter
           </h2>
-          <p className="text-blue-100 mb-8">
+          <p className="text-muted mb-8">
             Get the latest insights delivered to your inbox. No spam, just valuable content.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-lg text-navy-900 font-medium placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-red"
+              className="flex-1 px-4 py-3 rounded-lg bg-navy-800 border border-paper/15 text-paper placeholder:text-muted focus:outline-none focus:border-paper/40 focus:ring-1 focus:ring-paper/20"
             />
-            <button className="px-6 py-3 bg-brand-red hover:bg-brand-green text-white font-semibold rounded-lg transition-colors duration-300 whitespace-nowrap">
+            <button className="px-6 py-3 bg-paper text-navy-900 font-semibold rounded-full hover:bg-paper/85 transition-colors duration-300 whitespace-nowrap">
               Subscribe
             </button>
           </div>

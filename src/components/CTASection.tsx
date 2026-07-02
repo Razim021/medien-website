@@ -9,10 +9,8 @@ export default function CTASection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-blue/20 via-brand-red/10 to-brand-green/20" />
-      <div className="absolute inset-0 bg-navy-900/80" />
+    <section className="relative py-24 overflow-hidden bg-navy-800">
+      <div className="absolute inset-0 bg-gradient-to-br from-paper/5 via-transparent to-transparent" />
 
       <div className="relative max-w-4xl mx-auto px-4 text-center">
         <motion.div
@@ -21,15 +19,15 @@ export default function CTASection() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl md:text-5xl font-heading font-bold mb-6">
+          <h2 className="text-d-lg md:text-d-xl font-heading font-semibold mb-6 text-paper">
             {t.cta.title}
           </h2>
-          <p className="text-lg text-gray-400 mb-10 max-w-2xl mx-auto">
+          <p className="text-lg text-muted mb-10 max-w-2xl mx-auto">
             {t.cta.subtitle}
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-brand-blue hover:bg-brand-blue/80 text-white font-medium rounded-full transition-all duration-300 hover:gap-4"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-paper hover:bg-paper/85 text-navy-900 font-medium rounded-full transition-all duration-300 hover:gap-4"
           >
             {t.cta.button}
             <ArrowRight size={18} />

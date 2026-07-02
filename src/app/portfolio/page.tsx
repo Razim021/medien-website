@@ -7,6 +7,26 @@ import { ExternalLink, Eye } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import CTASection from "@/components/CTASection";
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
+
 type Category = "all" | "photography" | "video" | "design" | "smm";
 
 interface PortfolioItem {
@@ -85,9 +105,9 @@ export default function PortfolioPage() {
       : portfolioItems.filter((item) => item.category === activeFilter);
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-navy-900">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 bg-gradient-to-br from-navy-900 to-navy-900/90">
+      <section className="relative py-24 md:py-32 bg-gradient-to-br from-navy-800 to-navy-900">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -95,10 +115,10 @@ export default function PortfolioPage() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+            <h1 className="text-d-lg md:text-d-xl font-heading font-semibold text-paper mb-6">
               {t.portfolio.title || "Our Work"}
             </h1>
-            <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto">
               {t.portfolio.description || "Explore our latest projects and creative endeavors across photography, video, design, and social media."}
             </p>
           </motion.div>
@@ -106,7 +126,7 @@ export default function PortfolioPage() {
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-12 md:py-16 bg-white border-b border-gray-100">
+      <section className="py-12 md:py-16 bg-navy-900 border-b border-paper/10">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-wrap justify-center gap-3 md:gap-4">
             {filters.map((filter) => (
@@ -117,8 +137,8 @@ export default function PortfolioPage() {
                 whileTap={{ scale: 0.95 }}
                 className={`px-6 md:px-8 py-2 md:py-3 rounded-full font-medium transition-all duration-300 ${
                   activeFilter === filter.value
-                    ? "bg-brand-blue text-white shadow-lg shadow-brand-blue/30"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    ? "bg-paper text-navy-900"
+                    : "bg-paper/10 text-paper hover:bg-paper/20"
                 }`}
               >
                 {filter.label}
@@ -129,25 +149,29 @@ export default function PortfolioPage() {
       </section>
 
       {/* Portfolio Grid */}
-      <section className="py-16 md:py-24 bg-white">
+      <section className="py-24 md:py-32 bg-navy-900">
         <div className="container mx-auto px-4 md:px-6">
           <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="columns-1 sm:columns-2 lg:columns-3 gap-6"
           >
             <AnimatePresence mode="popLayout">
               {filteredItems.map((item) => (
                 <motion.div
                   key={item.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  variants={itemVariants}
+                  initial="hidden"
+                  animate="visible"
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ duration: 0.3 }}
-                  className="group relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300"
+                  className="group relative mb-6 break-inside-avoid overflow-hidden rounded-xl bg-navy-700 border border-paper/10 cursor-pointer"
                 >
                   {/* Image */}
-                  <div className="relative aspect-video overflow-hidden bg-gray-200">
+                  <div className="relative aspect-video overflow-hidden bg-navy-700">
                     <motion.img
                       src={item.image}
                       alt={item.title}
@@ -161,7 +185,7 @@ export default function PortfolioPage() {
                       initial={{ opacity: 0 }}
                       whileHover={{ opacity: 1 }}
                       transition={{ duration: 0.3 }}
-                      className="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/50 to-transparent flex flex-col items-center justify-center"
+                      className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent flex flex-col items-center justify-center"
                     >
                       <motion.div
                         initial={{ y: 10, opacity: 0 }}
@@ -169,14 +193,14 @@ export default function PortfolioPage() {
                         transition={{ duration: 0.3 }}
                         className="text-center"
                       >
-                        <h3 className="text-xl md:text-2xl font-bold text-white mb-4">
+                        <h3 className="text-xl md:text-2xl font-heading font-semibold text-paper mb-4">
                           {item.title}
                         </h3>
                         <motion.a
                           href="#"
                           whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.95 }}
-                          className="inline-flex items-center gap-2 px-6 py-2 bg-brand-blue text-white rounded-full font-medium hover:bg-blue-700 transition-colors duration-300"
+                          className="inline-flex items-center gap-2 px-6 py-2 bg-paper text-navy-900 rounded-full font-medium hover:bg-paper/85 transition-colors duration-300"
                         >
                           <Eye size={18} />
                           {t.portfolio.viewProject || "View Project"}
@@ -186,14 +210,14 @@ export default function PortfolioPage() {
                   </div>
 
                   {/* Category Badge and Title */}
-                  <div className="p-4 md:p-5 bg-white">
-                    <p className="text-xs md:text-sm font-semibold text-brand-blue uppercase tracking-wider mb-2">
+                  <div className="p-4 md:p-5 bg-navy-700">
+                    <p className="text-xs md:text-sm font-semibold text-muted uppercase tracking-wider mb-2">
                       {item.category === "photography" && (t.portfolio.photo || "Photography")}
                       {item.category === "video" && (t.portfolio.video || "Video")}
                       {item.category === "design" && (t.portfolio.design || "Design")}
                       {item.category === "smm" && (t.portfolio.smm || "SMM")}
                     </p>
-                    <h3 className="text-base md:text-lg font-bold text-navy-900">
+                    <h3 className="text-base md:text-lg font-heading font-semibold text-paper">
                       {item.title}
                     </h3>
                   </div>
@@ -209,7 +233,7 @@ export default function PortfolioPage() {
               animate={{ opacity: 1 }}
               className="text-center py-16"
             >
-              <p className="text-gray-500 text-lg">
+              <p className="text-muted text-lg">
                 No projects found in this category.
               </p>
             </motion.div>

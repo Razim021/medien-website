@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
+import Logo from "@/components/Logo";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const InstagramIcon = () => (
@@ -26,58 +27,59 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-navy-900 border-t border-white/5">
+    <footer className="bg-navy-900 border-t border-paper/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Link href="/" className="text-2xl font-heading font-bold">
-              medien
+            <Link href="/" className="flex items-center gap-2">
+              <Logo size={24} />
+              <span className="text-d-sm font-heading font-semibold text-paper">medien</span>
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-muted text-sm leading-relaxed">
               {t.footer.description}
             </p>
             <div className="flex gap-4 pt-2">
-              <a href="https://www.instagram.com/medienagency/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-brand-blue transition-colors"><InstagramIcon /></a>
-              <a href="https://www.tiktok.com/@medienmediaagency" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-brand-blue transition-colors"><TikTokIcon /></a>
-              <a href="https://www.facebook.com/profile.php?id=61587463326956" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-brand-blue transition-colors"><FacebookIcon /></a>
+              <a href="https://www.instagram.com/medienagency/" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper transition-colors"><InstagramIcon /></a>
+              <a href="https://www.tiktok.com/@medienmediaagency" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper transition-colors"><TikTokIcon /></a>
+              <a href="https://www.facebook.com/profile.php?id=61587463326956" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-paper transition-colors"><FacebookIcon /></a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider mb-4">{t.footer.quickLinks}</h3>
+            <h3 className="font-semibold text-sm uppercase tracking-wider mb-4 text-paper">{t.footer.quickLinks}</h3>
             <div className="space-y-3">
-              <Link href="/about" className="block text-sm text-gray-400 hover:text-white transition-colors">{t.nav.about}</Link>
-              <Link href="/portfolio" className="block text-sm text-gray-400 hover:text-white transition-colors">{t.nav.portfolio}</Link>
-              <Link href="/careers" className="block text-sm text-gray-400 hover:text-white transition-colors">{t.nav.careers}</Link>
-              <Link href="/blog" className="block text-sm text-gray-400 hover:text-white transition-colors">{t.nav.blog}</Link>
-              <Link href="/contact" className="block text-sm text-gray-400 hover:text-white transition-colors">{t.nav.contact}</Link>
+              <Link href="/about" className="block text-sm text-muted hover:text-paper transition-colors">{t.nav.about}</Link>
+              <Link href="/portfolio" className="block text-sm text-muted hover:text-paper transition-colors">{t.nav.portfolio}</Link>
+              <Link href="/careers" className="block text-sm text-muted hover:text-paper transition-colors">{t.nav.careers}</Link>
+              <Link href="/blog" className="block text-sm text-muted hover:text-paper transition-colors">{t.nav.blog}</Link>
+              <Link href="/contact" className="block text-sm text-muted hover:text-paper transition-colors">{t.nav.contact}</Link>
             </div>
           </div>
 
           {/* Services */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider mb-4">{t.footer.services}</h3>
+            <h3 className="font-semibold text-sm uppercase tracking-wider mb-4 text-paper">{t.footer.services}</h3>
             <div className="space-y-3">
-              <span className="block text-sm text-gray-400">{t.services.smm.title}</span>
-              <span className="block text-sm text-gray-400">{t.services.photo.title}</span>
-              <span className="block text-sm text-gray-400">{t.services.video.title}</span>
-              <span className="block text-sm text-gray-400">{t.services.design.title}</span>
+              <span className="block text-sm text-muted">{t.services.smm.title}</span>
+              <span className="block text-sm text-muted">{t.services.photo.title}</span>
+              <span className="block text-sm text-muted">{t.services.video.title}</span>
+              <span className="block text-sm text-muted">{t.services.design.title}</span>
             </div>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider mb-4">{t.nav.contact}</h3>
+            <h3 className="font-semibold text-sm uppercase tracking-wider mb-4 text-paper">{t.nav.contact}</h3>
             <div className="space-y-3">
-              <a href="#" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+              <a href="#" className="flex items-center gap-2 text-sm text-muted hover:text-paper transition-colors">
                 <MapPin size={16} /> {t.contact.info.address}
               </a>
-              <a href="mailto:info@medienagency.com" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+              <a href="mailto:info@medienagency.com" className="flex items-center gap-2 text-sm text-muted hover:text-paper transition-colors">
                 <Mail size={16} /> {t.contact.info.email}
               </a>
-              <a href="tel:+994501234567" className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+              <a href="tel:+994501234567" className="flex items-center gap-2 text-sm text-muted hover:text-paper transition-colors">
                 <Phone size={16} /> {t.contact.info.phone}
               </a>
             </div>
@@ -85,11 +87,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
+        <div className="mt-12 pt-8 border-t border-paper/5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-muted">
             &copy; {new Date().getFullYear()} Medien Media Agency. {t.footer.rights}
           </p>
-          <p className="text-xs text-gray-600">
+          <p className="text-xs text-muted/70">
             Made with passion in Baku, Azerbaijan
           </p>
         </div>

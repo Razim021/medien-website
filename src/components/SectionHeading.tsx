@@ -19,14 +19,14 @@ export default function SectionHeading({ subtitle, title, description, centered 
       transition={{ duration: 0.6 }}
       className={`mb-16 ${centered ? "text-center" : ""}`}
     >
-      <span className="text-brand-blue text-sm font-medium uppercase tracking-widest">
+      <span className="text-muted text-sm font-medium uppercase tracking-widest">
         {subtitle}
       </span>
-      <h2 className={`text-3xl md:text-5xl font-heading font-bold mt-3 mb-4 ${light ? "text-navy-900" : "text-white"}`}>
+      <h2 className="text-d-lg md:text-d-xl font-heading font-semibold mt-3 mb-4 text-paper">
         {title}
       </h2>
       {description && (
-        <p className={`max-w-2xl ${centered ? "mx-auto" : ""} text-lg ${light ? "text-gray-600" : "text-gray-400"}`}>
+        <p className={`max-w-2xl ${centered ? "mx-auto" : ""} text-lg text-muted`}>
           {description}
         </p>
       )}

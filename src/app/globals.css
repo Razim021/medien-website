@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
 
 :root {
-  --font-heading: 'Playfair Display', serif;
+  --font-heading: 'Fraunces', serif;
   --font-body: 'Inter', sans-serif;
 }
 
@@ -21,16 +21,16 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: #0B1426;
-  color: #ffffff;
+  background-color: #0B0F19;
+  color: #F5F5F0;
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue via-brand-red to-brand-green;
+  .glass {
+    @apply bg-paper/5 backdrop-blur-md border border-paper/10;
   }
 
-  .glass {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  .mask-reveal {
+    overflow: hidden;
   }
 }

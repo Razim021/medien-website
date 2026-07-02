@@ -81,7 +81,7 @@ export default function About() {
   const { t } = useLanguage();
 
   return (
-    <main className="w-full bg-white">
+    <main className="w-full bg-navy-900">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         {/* Animated gradient background */}
@@ -91,9 +91,9 @@ export default function About() {
           animate={{ backgroundPosition: "100% 50%" }}
           transition={{ duration: 15, repeat: Infinity, repeatType: "reverse" }}
           style={{
-            background: `linear-gradient(-45deg, #0B1426, #0078C8, #E4002B, #00B140)`,
+            background: `linear-gradient(-45deg, #0B0F19, #10141F, rgba(245,245,240,0.08), #0B0F19)`,
             backgroundSize: "400% 400%",
-            opacity: 0.05,
+            opacity: 0.4,
           }}
         />
 
@@ -106,17 +106,17 @@ export default function About() {
           >
             {/* Animated badge */}
             <motion.div
-              className="inline-flex items-center gap-2 bg-blue-50 px-4 py-2 rounded-full mb-8 border border-brand-blue/20"
+              className="inline-flex items-center gap-2 bg-paper/5 px-4 py-2 rounded-full mb-8 border border-paper/10"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <motion.div
-                className="w-2 h-2 bg-brand-red rounded-full"
+                className="w-2 h-2 bg-paper rounded-full"
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
               />
-              <span className="text-sm font-semibold text-brand-blue">
+              <span className="text-sm font-semibold text-paper">
                 {t.about?.subtitle || "Who We Are"}
               </span>
             </motion.div>
@@ -126,13 +126,13 @@ export default function About() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-5xl md:text-7xl font-bold mb-6 text-navy-900 leading-tight"
+              className="text-d-lg md:text-d-xl font-heading font-semibold mb-6 text-paper leading-tight"
             >
               {t.about?.title || "About Medien"}
             </motion.h1>
 
             <motion.p
-              className="text-lg md:text-xl text-gray-600 mb-8"
+              className="text-lg md:text-xl text-muted mb-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -145,7 +145,7 @@ export default function About() {
       </section>
 
       {/* Story Section */}
-      <section className="py-20 md:py-32 bg-white">
+      <section className="py-24 md:py-32 bg-navy-800">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Text Content */}
@@ -162,17 +162,17 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
               >
-                <span className="text-brand-blue text-sm font-medium uppercase tracking-widest">
+                <span className="text-muted text-sm font-medium uppercase tracking-widest">
                   {t.about?.storyLabel || "Our Story"}
                 </span>
-                <h2 className="text-3xl md:text-5xl font-bold text-navy-900 mt-3 mb-6">
+                <h2 className="text-d-md md:text-d-lg font-heading font-semibold text-paper mt-3 mb-6">
                   {t.about?.title || "About Medien"}
                 </h2>
-                <p className="text-lg text-gray-600 leading-relaxed mb-6">
+                <p className="text-lg text-muted leading-relaxed mb-6">
                   {t.about?.description ||
                     "Medien Media Agency is a full-service media agency based in Baku, Azerbaijan."}
                 </p>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-muted leading-relaxed">
                   {t.about?.description2 ||
                     "Based at Yusif bey Ibrahimli 16, we work with brands of all sizes across all industries. Our team scales with your project — bringing in the right talent for every task. We are proud to have partnered with brands like Barok Mebel, Qarant Mebel, Damla Mebel, and Barok Concept."}
                 </p>
@@ -187,7 +187,7 @@ export default function About() {
               transition={{ duration: 0.6 }}
               className="relative"
             >
-              <div className="relative rounded-2xl overflow-hidden aspect-square">
+              <div className="relative rounded-2xl overflow-hidden aspect-square border border-paper/10">
                 <motion.img
                   src="https://picsum.photos/seed/medien-about/600/600"
                   alt="About Medien"
@@ -205,7 +205,7 @@ export default function About() {
 
               {/* Floating element */}
               <motion.div
-                className="absolute -bottom-8 -right-8 w-32 h-32 bg-gradient-to-r from-brand-blue to-brand-red rounded-full opacity-20 blur-3xl"
+                className="absolute -bottom-8 -right-8 w-32 h-32 bg-paper/10 rounded-full opacity-40 blur-3xl"
                 animate={floatingVariants.animate}
               />
             </motion.div>
@@ -214,12 +214,11 @@ export default function About() {
       </section>
 
       {/* Mission and Vision Section */}
-      <section className="py-20 md:py-32 bg-gray-50">
+      <section className="py-24 md:py-32 bg-navy-900">
         <div className="container mx-auto px-4 md:px-6">
           <SectionHeading
             title={t.about?.valuesTitle || "Our Values"}
             subtitle={t.about?.valuesSubtitle || "Mission & Vision"}
-            light={true}
           />
 
           <motion.div
@@ -232,18 +231,18 @@ export default function About() {
             {/* Mission Card */}
             <motion.div
               variants={itemVariants}
-              className="bg-white p-8 md:p-10 rounded-2xl border border-gray-200 hover:border-brand-blue transition-all group hover:shadow-xl"
+              className="bg-navy-700/60 p-8 md:p-10 rounded-2xl border border-paper/10 hover:border-paper/30 transition-all group"
             >
               <motion.div
-                className="w-16 h-16 bg-gradient-to-br from-brand-blue to-brand-red rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+                className="w-16 h-16 bg-paper/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-paper/20 transition-all"
                 whileHover={{ rotate: 10 }}
               >
-                <Target className="w-8 h-8 text-white" />
+                <Target className="w-8 h-8 text-paper" />
               </motion.div>
-              <h3 className="text-2xl font-bold text-navy-900 mb-4">
+              <h3 className="text-d-sm font-heading font-semibold text-paper mb-4">
                 {t.about?.mission || "Our Mission"}
               </h3>
-              <p className="text-gray-600 leading-relaxed text-lg">
+              <p className="text-muted leading-relaxed text-lg">
                 {t.about?.missionText ||
                   "To empower brands across Azerbaijan and beyond with world-class media production and digital marketing solutions that drive growth and engagement."}
               </p>
@@ -252,18 +251,18 @@ export default function About() {
             {/* Vision Card */}
             <motion.div
               variants={itemVariants}
-              className="bg-white p-8 md:p-10 rounded-2xl border border-gray-200 hover:border-brand-red transition-all group hover:shadow-xl"
+              className="bg-navy-700/60 p-8 md:p-10 rounded-2xl border border-paper/10 hover:border-paper/30 transition-all group"
             >
               <motion.div
-                className="w-16 h-16 bg-gradient-to-br from-brand-red to-brand-green rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform"
+                className="w-16 h-16 bg-paper/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-paper/20 transition-all"
                 whileHover={{ rotate: 10 }}
               >
-                <Zap className="w-8 h-8 text-white" />
+                <Zap className="w-8 h-8 text-paper" />
               </motion.div>
-              <h3 className="text-2xl font-bold text-navy-900 mb-4">
+              <h3 className="text-d-sm font-heading font-semibold text-paper mb-4">
                 {t.about?.vision || "Our Vision"}
               </h3>
-              <p className="text-gray-600 leading-relaxed text-lg">
+              <p className="text-muted leading-relaxed text-lg">
                 {t.about?.visionText ||
                   "To be the leading creative media agency in the Caucasus region, known for innovation, quality, and measurable impact."}
               </p>
@@ -273,15 +272,15 @@ export default function About() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-20 md:py-32 bg-gradient-to-r from-navy-900 to-brand-blue relative overflow-hidden">
+      <section className="py-24 md:py-32 bg-navy-800 relative overflow-hidden">
         <motion.div
-          className="absolute top-0 right-0 w-96 h-96 bg-brand-red/10 rounded-full -mr-48 -mt-48"
+          className="absolute top-0 right-0 w-96 h-96 bg-paper/5 rounded-full -mr-48 -mt-48"
           animate={{ x: [0, 30, 0], y: [0, 30, 0] }}
           transition={{ duration: 8, repeat: Infinity }}
         />
 
         <motion.div
-          className="absolute bottom-0 left-0 w-80 h-80 bg-brand-green/10 rounded-full -ml-40 -mb-40"
+          className="absolute bottom-0 left-0 w-80 h-80 bg-paper/5 rounded-full -ml-40 -mb-40"
           animate={{ x: [0, -30, 0], y: [0, -30, 0] }}
           transition={{ duration: 8, repeat: Infinity, delay: 0.2 }}
         />
@@ -298,12 +297,12 @@ export default function About() {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="text-center text-white"
+                className="text-center text-paper"
               >
-                <motion.div className="text-5xl md:text-6xl font-bold mb-2">
+                <motion.div className="text-d-lg md:text-d-xl font-heading font-semibold mb-2 text-paper">
                   <AnimatedCounter target={stat.number} suffix={stat.suffix} />
                 </motion.div>
-                <p className="text-blue-100 text-sm md:text-base">
+                <p className="text-muted text-sm md:text-base">
                   {t.about?.stats?.[stat.label as keyof typeof t.about.stats] ||
                     stat.label}
                 </p>

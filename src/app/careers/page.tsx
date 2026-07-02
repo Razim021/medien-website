@@ -228,11 +228,8 @@ export default function CareersPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-900 to-brand-blue pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-blue/20 rounded-full blur-3xl -mr-48 -mt-48"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-red/10 rounded-full blur-3xl -ml-48 -mb-48"></div>
-
+    <main className="min-h-screen bg-navy-900">
+      <section className="relative overflow-hidden bg-navy-900 pt-32 pb-24 md:pb-32 px-4 sm:px-6 lg:px-8">
         <div className="relative z-10 max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -240,24 +237,24 @@ export default function CareersPage() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full mb-8 border border-white/10">
-              <Sparkles className="w-4 h-4 text-brand-green" />
-              <span className="text-sm font-semibold text-white">
+            <div className="inline-flex items-center gap-2 bg-paper/5 px-4 py-2 rounded-full mb-8 border border-paper/10">
+              <Sparkles className="w-4 h-4 text-paper" />
+              <span className="text-sm font-semibold text-paper">
                 {t.careers.subtitle}
               </span>
             </div>
-            <h1 className="text-5xl sm:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-d-lg md:text-d-xl font-heading font-semibold text-paper mb-6 leading-tight">
               {t.careers.heroPrefix}{" "}
-              <span className="text-brand-blue">{t.careers.heroHighlight}</span>
+              <span className="text-muted">{t.careers.heroHighlight}</span>
             </h1>
-            <p className="text-xl text-gray-200 max-w-2xl">
+            <p className="text-xl text-muted max-w-2xl">
               {t.careers.description}
             </p>
           </motion.div>
         </div>
       </section>
 
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-navy-800">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-10 items-start">
           <motion.aside
             variants={containerVariants}
@@ -266,25 +263,25 @@ export default function CareersPage() {
             viewport={{ once: true, margin: "-100px" }}
             className="space-y-6"
           >
-            <motion.div variants={itemVariants} className="bg-white border border-gray-200 rounded-xl p-8 shadow-sm">
-              <div className="w-12 h-12 rounded-lg bg-brand-blue/10 flex items-center justify-center mb-6">
-                <Briefcase className="w-6 h-6 text-brand-blue" />
+            <motion.div variants={itemVariants} className="bg-navy-700/60 border border-paper/10 rounded-2xl p-8">
+              <div className="w-12 h-12 rounded-lg bg-paper/10 flex items-center justify-center mb-6">
+                <Briefcase className="w-6 h-6 text-paper" />
               </div>
-              <h2 className="text-3xl font-bold text-navy-900 mb-4">
+              <h2 className="text-d-md md:text-d-lg font-heading font-semibold text-paper mb-4">
                 {t.careers.introTitle}
               </h2>
-              <p className="text-gray-600 leading-relaxed">
+              <p className="text-muted leading-relaxed">
                 {t.careers.introDescription}
               </p>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="bg-navy-900 text-white rounded-xl p-8">
-              <h3 className="text-xl font-bold mb-5">{t.careers.detailsTitle}</h3>
+            <motion.div variants={itemVariants} className="bg-navy-900 border border-paper/10 text-paper rounded-2xl p-8">
+              <h3 className="text-xl font-heading font-semibold mb-5">{t.careers.detailsTitle}</h3>
               <div className="space-y-4">
                 {t.careers.details.map((detail) => (
                   <div key={detail} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-brand-green flex-shrink-0 mt-0.5" />
-                    <p className="text-white/80">{detail}</p>
+                    <CheckCircle className="w-5 h-5 text-paper flex-shrink-0 mt-0.5" />
+                    <p className="text-muted">{detail}</p>
                   </div>
                 ))}
               </div>
@@ -296,32 +293,32 @@ export default function CareersPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="bg-white border border-gray-200 rounded-xl p-6 sm:p-8 shadow-lg"
+            className="bg-navy-700/60 border border-paper/10 rounded-2xl p-6 sm:p-8"
           >
             <motion.div variants={itemVariants} className="mb-8">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-lg bg-brand-blue/10 flex items-center justify-center">
-                  <UserRound className="w-5 h-5 text-brand-blue" />
+                <div className="w-10 h-10 rounded-lg bg-paper/10 flex items-center justify-center">
+                  <UserRound className="w-5 h-5 text-paper" />
                 </div>
-                <h2 className="text-3xl font-bold text-navy-900">
+                <h2 className="text-d-md md:text-d-lg font-heading font-semibold text-paper">
                   {t.careers.formHeading}
                 </h2>
               </div>
-              <p className="text-gray-600">{t.careers.formSubheading}</p>
+              <p className="text-muted">{t.careers.formSubheading}</p>
             </motion.div>
 
             {isSuccess && (
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-brand-green/10 border border-brand-green/40 rounded-lg p-4 flex items-center gap-3 mb-6"
+                className="bg-emerald-400/10 border border-emerald-400/40 rounded-lg p-4 flex items-center gap-3 mb-6"
               >
-                <CheckCircle className="w-5 h-5 text-brand-green flex-shrink-0" />
+                <CheckCircle className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                 <div>
-                  <p className="text-navy-900 font-semibold">
+                  <p className="text-paper font-semibold">
                     {t.careers.successTitle}
                   </p>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-muted text-sm">
                     {t.careers.successSubtitle}
                   </p>
                 </div>
@@ -332,7 +329,7 @@ export default function CareersPage() {
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-brand-red/10 border border-brand-red/40 rounded-lg p-4 text-brand-red font-medium mb-6"
+                className="bg-red-400/10 border border-red-400/40 rounded-lg p-4 text-red-400 font-medium mb-6"
               >
                 {submitError}
               </motion.div>
@@ -341,7 +338,7 @@ export default function CareersPage() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <motion.div variants={itemVariants}>
-                  <label htmlFor="name" className="block text-sm font-medium text-navy-900 mb-2">
+                  <label htmlFor="name" className="block text-sm font-medium text-paper mb-2">
                     {t.careers.form.name}
                   </label>
                   <input
@@ -351,15 +348,15 @@ export default function CareersPage() {
                     value={formState.name}
                     onChange={handleInputChange}
                     placeholder={t.careers.form.namePlaceholder}
-                    className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:outline-none transition-colors text-navy-900 placeholder-gray-400 ${
-                      errors.name ? "border-brand-red focus:border-brand-red" : "border-gray-200 focus:border-brand-blue"
+                    className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-colors text-paper placeholder:text-muted ${
+                      errors.name ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20" : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                     }`}
                   />
-                  {errors.name && <p className="text-brand-red text-sm mt-1">{errors.name}</p>}
+                  {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name}</p>}
                 </motion.div>
 
                 <motion.div variants={itemVariants}>
-                  <label htmlFor="surname" className="block text-sm font-medium text-navy-900 mb-2">
+                  <label htmlFor="surname" className="block text-sm font-medium text-paper mb-2">
                     {t.careers.form.surname}
                   </label>
                   <input
@@ -369,16 +366,16 @@ export default function CareersPage() {
                     value={formState.surname}
                     onChange={handleInputChange}
                     placeholder={t.careers.form.surnamePlaceholder}
-                    className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:outline-none transition-colors text-navy-900 placeholder-gray-400 ${
-                      errors.surname ? "border-brand-red focus:border-brand-red" : "border-gray-200 focus:border-brand-blue"
+                    className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-colors text-paper placeholder:text-muted ${
+                      errors.surname ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20" : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                     }`}
                   />
-                  {errors.surname && <p className="text-brand-red text-sm mt-1">{errors.surname}</p>}
+                  {errors.surname && <p className="text-red-400 text-sm mt-1">{errors.surname}</p>}
                 </motion.div>
               </div>
 
               <motion.div variants={itemVariants}>
-                <label htmlFor="email" className="block text-sm font-medium text-navy-900 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-paper mb-2">
                   {t.careers.form.email}
                 </label>
                 <input
@@ -388,19 +385,19 @@ export default function CareersPage() {
                   value={formState.email}
                   onChange={handleInputChange}
                   placeholder={t.careers.form.emailPlaceholder}
-                  className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:outline-none transition-colors text-navy-900 placeholder-gray-400 ${
-                    errors.email ? "border-brand-red focus:border-brand-red" : "border-gray-200 focus:border-brand-blue"
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-colors text-paper placeholder:text-muted ${
+                    errors.email ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20" : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 />
-                {errors.email && <p className="text-brand-red text-sm mt-1">{errors.email}</p>}
+                {errors.email && <p className="text-red-400 text-sm mt-1">{errors.email}</p>}
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label htmlFor="phoneNumber" className="block text-sm font-medium text-navy-900 mb-2">
+                <label htmlFor="phoneNumber" className="block text-sm font-medium text-paper mb-2">
                   {t.careers.form.phone}
                 </label>
                 <div className="grid grid-cols-[82px_92px_1fr] gap-3">
-                  <div className="px-4 py-3 bg-gray-100 border border-gray-200 rounded-lg text-navy-900 font-semibold flex items-center justify-center">
+                  <div className="px-4 py-3 bg-navy-800 border border-paper/15 rounded-lg text-paper font-semibold flex items-center justify-center">
                     +994
                   </div>
                   <select
@@ -409,10 +406,10 @@ export default function CareersPage() {
                     aria-label={t.careers.form.prefix}
                     value={formState.phonePrefix}
                     onChange={handleInputChange}
-                    className="w-full px-3 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-brand-blue transition-colors text-navy-900"
+                    className="w-full px-3 py-3 bg-navy-800 border border-paper/15 rounded-lg focus:outline-none focus:border-paper/40 focus:ring-1 focus:ring-paper/20 transition-colors text-paper"
                   >
                     {PHONE_PREFIXES.map((prefix) => (
-                      <option key={prefix} value={prefix}>
+                      <option key={prefix} value={prefix} className="bg-navy-900 text-paper">
                         {prefix}
                       </option>
                     ))}
@@ -424,16 +421,16 @@ export default function CareersPage() {
                     value={formState.phoneNumber}
                     onChange={handleInputChange}
                     placeholder={t.careers.form.phonePlaceholder}
-                    className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:outline-none transition-colors text-navy-900 placeholder-gray-400 ${
-                      errors.phoneNumber ? "border-brand-red focus:border-brand-red" : "border-gray-200 focus:border-brand-blue"
+                    className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-colors text-paper placeholder:text-muted ${
+                      errors.phoneNumber ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20" : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                     }`}
                   />
                 </div>
-                {errors.phoneNumber && <p className="text-brand-red text-sm mt-1">{errors.phoneNumber}</p>}
+                {errors.phoneNumber && <p className="text-red-400 text-sm mt-1">{errors.phoneNumber}</p>}
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label htmlFor="role" className="block text-sm font-medium text-navy-900 mb-2">
+                <label htmlFor="role" className="block text-sm font-medium text-paper mb-2">
                   {t.careers.form.role}
                 </label>
                 <select
@@ -441,22 +438,22 @@ export default function CareersPage() {
                   name="role"
                   value={formState.role}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:outline-none transition-colors text-navy-900 ${
-                    errors.role ? "border-brand-red focus:border-brand-red" : "border-gray-200 focus:border-brand-blue"
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-colors text-paper ${
+                    errors.role ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20" : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 >
-                  <option value="">{t.careers.form.selectRole}</option>
+                  <option value="" className="bg-navy-900 text-paper">{t.careers.form.selectRole}</option>
                   {t.careers.form.roles.map((role) => (
-                    <option key={role} value={role}>
+                    <option key={role} value={role} className="bg-navy-900 text-paper">
                       {role}
                     </option>
                   ))}
                 </select>
-                {errors.role && <p className="text-brand-red text-sm mt-1">{errors.role}</p>}
+                {errors.role && <p className="text-red-400 text-sm mt-1">{errors.role}</p>}
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <label htmlFor="description" className="block text-sm font-medium text-navy-900 mb-2">
+                <label htmlFor="description" className="block text-sm font-medium text-paper mb-2">
                   {t.careers.form.description}
                 </label>
                 <textarea
@@ -466,15 +463,15 @@ export default function CareersPage() {
                   onChange={handleInputChange}
                   placeholder={t.careers.form.descriptionPlaceholder}
                   rows={5}
-                  className={`w-full px-4 py-3 bg-gray-50 border rounded-lg focus:outline-none transition-colors text-navy-900 placeholder-gray-400 resize-none ${
-                    errors.description ? "border-brand-red focus:border-brand-red" : "border-gray-200 focus:border-brand-blue"
+                  className={`w-full px-4 py-3 bg-navy-800 border rounded-lg focus:outline-none focus:ring-1 transition-colors text-paper placeholder:text-muted resize-none ${
+                    errors.description ? "border-red-400/50 focus:border-red-400 focus:ring-red-400/20" : "border-paper/15 focus:border-paper/40 focus:ring-paper/20"
                   }`}
                 />
-                {errors.description && <p className="text-brand-red text-sm mt-1">{errors.description}</p>}
+                {errors.description && <p className="text-red-400 text-sm mt-1">{errors.description}</p>}
               </motion.div>
 
               <motion.div variants={itemVariants}>
-                <span className="block text-sm font-medium text-navy-900 mb-2">
+                <span className="block text-sm font-medium text-paper mb-2">
                   {t.careers.form.cv}
                 </span>
                 <input
@@ -487,36 +484,36 @@ export default function CareersPage() {
                 />
                 <label
                   htmlFor="cv"
-                  className={`flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-gray-50 border rounded-lg cursor-pointer hover:border-brand-blue transition-colors ${
-                    errors.cv ? "border-brand-red" : "border-gray-200"
+                  className={`flex flex-col sm:flex-row sm:items-center gap-4 p-4 bg-navy-800 border rounded-lg cursor-pointer hover:border-paper/40 transition-colors ${
+                    errors.cv ? "border-red-400/50" : "border-paper/15"
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-lg bg-brand-blue/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-11 h-11 rounded-lg bg-paper/10 flex items-center justify-center flex-shrink-0">
                     {formState.cv ? (
-                      <FileText className="w-5 h-5 text-brand-blue" />
+                      <FileText className="w-5 h-5 text-paper" />
                     ) : (
-                      <Upload className="w-5 h-5 text-brand-blue" />
+                      <Upload className="w-5 h-5 text-paper" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-navy-900 truncate">
+                    <p className="font-semibold text-paper truncate">
                       {formState.cv ? formState.cv.name : t.careers.form.cvButton}
                     </p>
-                    <p className="text-sm text-gray-500">{t.careers.form.cvHelp}</p>
+                    <p className="text-sm text-muted">{t.careers.form.cvHelp}</p>
                   </div>
                 </label>
-                {errors.cv && <p className="text-brand-red text-sm mt-1">{errors.cv}</p>}
+                {errors.cv && <p className="text-red-400 text-sm mt-1">{errors.cv}</p>}
               </motion.div>
 
               <motion.div variants={itemVariants}>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full px-6 py-3 bg-gradient-to-r from-brand-blue to-brand-red hover:from-brand-blue/90 hover:to-brand-red/90 text-white font-semibold rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full px-6 py-3 bg-paper text-navy-900 hover:bg-paper/85 font-semibold rounded-full flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                      <div className="w-4 h-4 border-2 border-navy-900/30 border-t-navy-900 rounded-full animate-spin"></div>
                       <span>{t.careers.form.sending}</span>
                     </>
                   ) : (

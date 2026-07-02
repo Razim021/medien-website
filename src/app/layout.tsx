@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { HeroIntroProvider } from "@/components/HeroIntroProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -19,9 +20,11 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
         <LanguageProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
+          <HeroIntroProvider>
+            <Navbar />
+            <main>{children}</main>
+            <Footer />
+          </HeroIntroProvider>
         </LanguageProvider>
       </body>
     </html>

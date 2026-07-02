@@ -76,12 +76,12 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="bg-white">
+    <main className="bg-navy-900">
       {/* Hero Section */}
-      <section className="relative min-h-[500px] bg-gradient-to-br from-navy-900 via-navy-900 to-brand-blue overflow-hidden pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+      <section className="relative min-h-[500px] bg-gradient-to-br from-navy-800 via-navy-900 to-navy-900 overflow-hidden pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         {/* Background decorative elements */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-blue/20 rounded-full blur-3xl -mr-48 -mt-48"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-red/10 rounded-full blur-3xl -ml-48 -mb-48"></div>
+        <div className="absolute top-0 right-0 w-96 h-96 bg-paper/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-paper/5 rounded-full blur-3xl -ml-48 -mb-48"></div>
 
         <div className="relative z-10 max-w-6xl mx-auto">
           <motion.div
@@ -90,10 +90,10 @@ export default function ServicesPage() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <h1 className="text-5xl sm:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-d-lg md:text-d-xl font-heading font-semibold text-paper mb-6 leading-tight">
               {t.services?.title || "Our Services"}
             </h1>
-            <p className="text-xl text-gray-200 max-w-2xl mx-auto">
+            <p className="text-xl text-muted max-w-2xl mx-auto">
               {t.services?.description || "Comprehensive creative solutions tailored to elevate your brand and engage your audience"}
             </p>
           </motion.div>
@@ -101,12 +101,11 @@ export default function ServicesPage() {
       </section>
 
       {/* Services Grid Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-navy-900">
         <div className="max-w-6xl mx-auto">
           <SectionHeading
             title={(t.services as any)?.gridTitle || "Media Solutions"}
             subtitle={t.services?.subtitle || ""}
-            light={true}
           />
 
           <motion.div
@@ -114,7 +113,7 @@ export default function ServicesPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12"
+            className="grid grid-cols-1 gap-6 mt-12 md:grid-cols-3 md:auto-rows-fr"
           >
             {services.map((service, index) => {
               const IconComponent = service.icon;
@@ -122,30 +121,26 @@ export default function ServicesPage() {
                 <motion.div
                   key={service.key}
                   variants={itemVariants}
-                  className="group relative"
+                  className="group relative min-h-96 h-full overflow-hidden rounded-2xl border border-paper/10 bg-navy-700/60 p-8 flex flex-col gap-4 transition-all hover:border-paper/30"
                 >
-                  {/* Gradient border background */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-brand-blue via-brand-green to-brand-red rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-px"></div>
+                  {/* Icon */}
+                  <div className="inline-flex w-fit p-3 bg-paper/10 rounded-lg group-hover:bg-paper/20 transition-colors duration-300">
+                    <IconComponent className="w-8 h-8 text-paper" />
+                  </div>
 
-                  {/* Card content */}
-                  <div className="relative bg-white rounded-xl p-8 h-full shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
-                    {/* Icon */}
-                    <div className="mb-6 inline-flex p-3 bg-gradient-to-br from-brand-blue/10 to-brand-blue/5 rounded-lg group-hover:from-brand-blue/20 group-hover:to-brand-blue/10 transition-colors duration-300">
-                      <IconComponent className="w-8 h-8 text-brand-blue" />
-                    </div>
-
+                  <div>
                     {/* Title */}
-                    <h3 className="text-xl font-bold text-navy-900 mb-3 group-hover:text-brand-blue transition-colors duration-300">
+                    <h3 className="text-d-sm font-heading font-semibold text-paper mb-3 break-words">
                       {(t.services as any)?.[service.key]?.title || service.key}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-gray-600 leading-relaxed mb-6">
+                    <p className="text-muted leading-relaxed break-words">
                       {(t.services as any)?.[service.key]?.description || ""}
                     </p>
 
                     {/* Learn more link */}
-                    <div className="flex items-center text-brand-blue font-semibold group-hover:gap-2 transition-all duration-300">
+                    <div className="flex items-center text-paper font-semibold group-hover:gap-2 transition-all duration-300">
                       <span>{t.services?.learnMore || "Learn More"}</span>
                       <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">
                         →
@@ -160,12 +155,11 @@ export default function ServicesPage() {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-24 md:py-32 px-4 sm:px-6 lg:px-8 bg-navy-800">
         <div className="max-w-6xl mx-auto">
           <SectionHeading
             title={t.services?.processTitle || "Our Process"}
             subtitle={t.services?.processSubtitle || ""}
-            light={true}
           />
 
           <motion.div
@@ -178,7 +172,7 @@ export default function ServicesPage() {
             {/* Desktop view */}
             <div className="hidden md:flex justify-between items-start relative">
               {/* Connecting line */}
-              <div className="absolute top-12 left-0 right-0 h-1 bg-gradient-to-r from-brand-blue via-brand-green to-brand-red"></div>
+              <div className="absolute top-12 left-0 right-0 h-1 bg-paper/10"></div>
 
               {/* Steps */}
               {processSteps.map((processStep, index) => {
@@ -194,22 +188,22 @@ export default function ServicesPage() {
                   >
                     {/* Step circle */}
                     <div className="relative mb-6">
-                      <div className="w-24 h-24 bg-gradient-to-br from-brand-blue to-brand-green rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow duration-300">
-                        <IconComponent className="w-10 h-10 text-white" />
+                      <div className="w-24 h-24 bg-navy-700 border border-paper/10 rounded-full flex items-center justify-center transition-colors duration-300 hover:border-paper/30">
+                        <IconComponent className="w-10 h-10 text-paper" />
                       </div>
-                      <div className="absolute -top-2 -right-2 w-8 h-8 bg-white border-4 border-brand-red rounded-full flex items-center justify-center font-bold text-brand-red text-sm">
+                      <div className="absolute -top-2 -right-2 w-8 h-8 bg-paper border-4 border-navy-800 rounded-full flex items-center justify-center font-bold text-navy-900 text-sm">
                         {processStep.step}
                       </div>
                     </div>
 
                     {/* Step title */}
-                    <h4 className="text-lg font-bold text-navy-900 text-center mb-2">
+                    <h4 className="text-lg font-heading font-semibold text-paper text-center mb-2">
                       {(t.services as any)?.[`${processStep.key}Title`] ||
                         processStep.key.charAt(0).toUpperCase() + processStep.key.slice(1)}
                     </h4>
 
                     {/* Step description */}
-                    <p className="text-gray-600 text-center text-sm">
+                    <p className="text-muted text-center text-sm">
                       {(t.services as any)?.[`${processStep.key}Description`] || ""}
                     </p>
                   </motion.div>
@@ -232,21 +226,21 @@ export default function ServicesPage() {
                   >
                     {/* Step circle */}
                     <div className="relative flex-shrink-0">
-                      <div className="w-16 h-16 bg-gradient-to-br from-brand-blue to-brand-green rounded-full flex items-center justify-center shadow-lg">
-                        <IconComponent className="w-8 h-8 text-white" />
+                      <div className="w-16 h-16 bg-navy-700 border border-paper/10 rounded-full flex items-center justify-center">
+                        <IconComponent className="w-8 h-8 text-paper" />
                       </div>
-                      <div className="absolute -top-2 -right-2 w-6 h-6 bg-white border-3 border-brand-red rounded-full flex items-center justify-center font-bold text-brand-red text-xs">
+                      <div className="absolute -top-2 -right-2 w-6 h-6 bg-paper border-2 border-navy-800 rounded-full flex items-center justify-center font-bold text-navy-900 text-xs">
                         {processStep.step}
                       </div>
                     </div>
 
                     {/* Content */}
                     <div className="flex-1 pt-1">
-                      <h4 className="text-lg font-bold text-navy-900 mb-2">
+                      <h4 className="text-lg font-heading font-semibold text-paper mb-2">
                         {(t.services as any)?.[`${processStep.key}Title`] ||
                           processStep.key.charAt(0).toUpperCase() + processStep.key.slice(1)}
                       </h4>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-muted text-sm">
                         {(t.services as any)?.[`${processStep.key}Description`] || ""}
                       </p>
                     </div>
